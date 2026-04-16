@@ -3,43 +3,121 @@
 <head>
     <title>ATS Resume Parser</title>
     <style>
-        body { font-family: Arial, sans-serif; background: #f0f4f7; padding: 20px; }
-        .container { width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px gray; }
-        h2 { text-align: center; color: #333; }
-        input[type="text"], input[type="file"] { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
-        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
-        button:hover { background: #45a049; }
-        .result { margin-top: 20px; padding: 15px; background: #eef; border-radius: 8px; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            padding: 20px;
+        }
+
+        .container {
+            width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef2ff;
+            border-radius: 8px;
+        }
+
+        .error {
+            background: #ffd6d6;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .score {
+            font-size: 18px;
+            font-weight: bold;
+            color: green;
+        }
+
+        a {
+            text-decoration: none;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
     </style>
 </head>
+
 <body>
-    <div class="container">
-        <h2>📄 ATS Resume Parser</h2>
-        <form method="post" enctype="multipart/form-data">
-            <label>Enter Job Keywords (comma-separated):</label>
-            <input type="text" name="keywords" placeholder="Python, SQL, Java, OOP" required>
-            
-            <label>Upload Resume (PDF/DOCX):</label>
-            <input type="file" name="resume" required>
-            
-            <button type="submit">Analyze Resume</button>
-        </form>
+<div class="container">
 
-        {% if email %}
-        <div class="result">
-            <h3>🔍 Extracted Information</h3>
-            <p><b>Email:</b> {{ email }}</p>
-            <p><b>Phone:</b> {{ phone }}</p>
-            <p><b>✅ Matched Keywords:</b> {{ found }}</p>
-            <p><b>❌ Missing Keywords:</b> {{ missing }}</p>
-        </div>
-        {% endif %}
+    <h2>📄 ATS Resume Parser</h2>
 
-        {% if error %}
-        <div class="result" style="background:#fdd;">
-            <p>{{ error }}</p>
-        </div>
-        {% endif %}
+    <form method="post" enctype="multipart/form-data">
+        <label>Enter Job Keywords (comma-separated):</label>
+        <input type="text" name="keywords" placeholder="Python, SQL, Java, OOP" required>
+
+        <label>Upload Resume (PDF/DOCX):</label>
+        <input type="file" name="resume" required>
+
+        <label>
+        <input type="checkbox" name="save_data" value="yes">
+        Save Resume Data to Database
+        </label>
+
+        <button type="submit">Analyze Resume</button>
+    </form>
+
+    {% if email %}
+    <div class="result">
+        <h3>🔍 Extracted Information</h3>
+
+        <p><b>Email:</b> {{ email }}</p>
+        <p><b>Phone:</b> {{ phone }}</p>
+
+        <p><b>✅ Matched Keywords:</b> {{ found }}</p>
+        <p><b>❌ Missing Keywords:</b> {{ missing }}</p>
+
+        <p class="score">📊 ATS Score: {{ score }}%</p>
     </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
+    <br>
+    <center>
+        <a href="/dashboard">📊 View Stored Resume Records</a>
+    </center>
+
+</div>
 </body>
 </html>
