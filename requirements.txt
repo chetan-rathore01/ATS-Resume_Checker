@@ -1,3 +1,4 @@
 Flask
 pdfplumber
 python-docx
+psycopg2-binary

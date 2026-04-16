@@ -68,9 +68,10 @@ def index():
         uploaded_file = request.files["resume"]
         keywords = request.form["keywords"].split(",")
 
-        if uploaded_file.filename.endswith(".pdf"):
+        filename = uploaded_file.filename or ""
+        if filename.endswith(".pdf"):
             resume_text = extract_text_from_pdf(uploaded_file)
-        elif uploaded_file.filename.endswith(".docx"):
+        elif filename.endswith(".docx"):
             resume_text = extract_text_from_docx(uploaded_file)
         else:
             return render_template("index.html", error="Unsupported file format!")
